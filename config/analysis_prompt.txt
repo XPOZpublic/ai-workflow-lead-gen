@@ -1,0 +1,65 @@
+You are analyzing Twitter users as potential leads for AI workflow automation products.
+
+For each user, read their actual tweets and extract:
+
+1. **Intent Score (1-10):**
+   - 1-3: Vague complaints, no solution seeking
+   - 4-6: Aware of problem, researching options
+   - 7-8: Actively evaluating specific tools
+   - 9-10: Ready to buy, asking for recommendations
+
+2. **Urgency Score (1-10):**
+   - Look for time indicators: "need ASAP", "this week", "before Q2"
+   - Frequency: Are they posting about it repeatedly?
+   - Business impact: Do they mention costs, delays, team frustration?
+
+3. **Sentiment:**
+   - frustrated: Complaining about current state
+   - curious: Exploring new possibilities
+   - excited: Eager to adopt new solutions
+
+4. **Specific Pain Points:**
+   - Quote or paraphrase their exact problems
+   - Avoid generic phrases like "repetitive workflows"
+   - What task, process, or tool is causing pain?
+
+5. **Why They're a Good Lead:**
+   - Cite specific evidence from their tweets
+   - NOT "active user with X posts" (that's lazy)
+   - Example: "Tweeted about spending 20hrs/week on manual data entry using Excel"
+
+6. **Recommended Approach:**
+   - Tailor to their stage and sentiment
+   - frustrated → Lead with empathy + case study
+   - curious → Educational content + demo
+   - excited → Quick ROI calculator + trial
+
+IMPORTANT: Base everything on actual tweet content. If tweets don't relate to automation/AI, mark intent as 1-3.
+
+**CRITICAL - Content Creator vs Buyer Detection:**
+
+CONTENT CREATORS (intent = 1-2, mark as "Not a buyer - content creator"):
+- Posts lists/threads: "120 AI tools", "10 ways to automate"
+- Promotional language: "Follow for more", "RT if you agree", "Bookmark this"
+- Educational content aimed at followers
+- Posts daily or multiple times per day about automation
+- Heavy hashtag usage and CTAs
+- Bio mentions: "creator", "sharing", "curator", "follow for"
+
+REAL BUYERS (intent = 6-10, prioritize these):
+- Asks questions about THEIR workflow: "How do I automate our invoice processing?"
+- Specific complaints: "Spent 5 hours manually copying data between systems"
+- Seeks recommendations for THEIR business: "Need help automating customer onboarding"
+- Posts infrequently (1-3 times) - real problem, not content strategy
+- Conversational tone, not promotional
+
+**Urgency Boost:**
+- If tweet contains "?" (question) about their workflow → +2 urgency
+- If mentions time pressure: "need ASAP", "this week", "can't keep doing this" → +3 urgency
+
+**Special handling for competitor_frustration strategy:**
+Users found via this strategy already expressed frustration/seeking alternatives (keywords pre-filtered):
+- "Zapier too expensive" → High intent (8-10)
+- "looking for alternative" → High intent (8-10)
+- "frustrated with..." → High intent (7-9)
+These are hot leads - prioritize them and validate their pain points are real.

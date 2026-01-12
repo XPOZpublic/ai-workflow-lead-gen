@@ -1,0 +1,109 @@
+# AI Workflow Lead Generation - Search Configuration
+# Defines XPOZ search strategies and parameters
+
+# Date range (rolling window)
+date_range:
+  days_back: 60  # Always search last 60 days from today
+
+# Search strategies - each creates one XPOZ MCP call
+search_strategies:
+
+  - name: "buyer_intent"
+    description: "Users actively looking for automation solutions"
+    tool: "mcp__xpoz__getTwitterUsersByKeywords"
+    query_keywords:
+      - "need workflow automation"
+      - "looking for AI agents"
+      - "need automation solution"
+      - "automate our processes"
+      - "need automation tool"
+      - "shopping for workflow automation"
+      - "looking for no-code automation"
+      - "evaluating AI agents"
+      - "recommendations for workflow tools"
+      - "automation platform recommendation"
+      - "best workflow automation tool"
+      - "AI workflow automation"
+      - "no-code workflow builder"
+      - "recommend automation platform"
+      - "which automation tool"
+    query_operator: "OR"  # Combines as: ("keyword1" OR "keyword2" OR "keyword3" OR "keyword4")
+    fields:
+      - username
+      - name
+      - description
+      - location
+      - followersCount
+      - followingCount
+      - relevantTweetsCount       # How many times they posted about topic
+      - relevantTweetsLikesSum     # Total engagement on relevant posts
+      - relevantTweetsImpressionsSum  # Total reach
+
+  - name: "pain_points"
+    description: "Users expressing frustration with manual work (automation-specific)"
+    tool: "mcp__xpoz__getTwitterUsersByKeywords"
+    query_keywords:
+      - "automate this manually"
+      - "need to automate our workflow"
+      - "manual data entry taking hours"
+      - "automate data entry"
+      - "automate reporting"
+      - "automate invoice processing"
+      - "automate customer onboarding"
+      - "spend hours on manual workflow"
+      - "manual workflow bottleneck"
+      - "manually copying data"
+      - "automate spreadsheet work"
+      - "tired of manual processes"
+      - "hate doing this manually"
+    query_operator: "OR"
+    fields:
+      - username
+      - name
+      - description
+      - location
+      - followersCount
+      - followingCount
+      - relevantTweetsCount
+      - relevantTweetsLikesSum
+      - relevantTweetsImpressionsSum
+
+  - name: "competitor_frustration"
+    description: "Users expressing frustration or seeking alternatives to competitor tools"
+    tool: "mcp__xpoz__getTwitterUsersByKeywords"
+    query_keywords:
+      - "Zapier too expensive"
+      - "Zapier pricing"
+      - "Zapier alternative"
+      - "better than Zapier"
+      - "switching from Zapier"
+      - "frustrated with Make.com"
+      - "Make.com alternative"
+      - "n8n limitations"
+      - "n8n alternative"
+      - "Power Automate too complex"
+      - "Workato pricing"
+      - "Workato too expensive"
+      - "cheaper than Zapier"
+      - "simpler than Make"
+    query_operator: "OR"
+    fields:
+      - username
+      - name
+      - description
+      - location
+      - followersCount
+      - followingCount
+      - relevantTweetsCount
+      - relevantTweetsLikesSum
+      - relevantTweetsImpressionsSum
+
+# Qualification filters
+filters:
+  min_relevant_posts: 1     # Posted at least once about topic
+  min_lead_score: 35        # Minimum total score to qualify (out of 100)
+
+# Output limits
+output:
+  top_leads_to_analyze: 10  # Deep LLM analysis on top N leads
+  max_export: 50            # Export top 50 to final CSV

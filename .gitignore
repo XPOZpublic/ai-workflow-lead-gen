@@ -1,0 +1,23 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Working directories (created during execution)
+temp/*
+!temp/.gitkeep
+output/*
+!output/.gitkeep
+
+# Claude Code settings (local permissions/paths)
+.claude/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/*
+!.vscode/settings.json

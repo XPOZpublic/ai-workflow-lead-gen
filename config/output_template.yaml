@@ -1,0 +1,85 @@
+# Output CSV Template
+# Defines structure of final leads export
+
+filename_pattern: "leads_{date}.csv"  # {date} will be replaced with YYYY-MM-DD
+
+columns:
+  - name: rank
+    source: calculated
+    description: "Lead ranking (1 = best)"
+
+  - name: username
+    source: xpoz.username
+    description: "Twitter username"
+
+  - name: name
+    source: xpoz.name
+    description: "Display name"
+
+  - name: profile_url
+    source: calculated
+    format: "https://twitter.com/{username}"
+    description: "Link to Twitter profile"
+
+  - name: lead_score
+    source: calculated
+    description: "Overall score (0-100)"
+
+  - name: intent_score
+    source: llm_analysis.llm_intent_score
+    description: "Buying intent from LLM (1-10, NOT the 0-50 scoring metric)"
+
+  - name: urgency_score
+    source: llm_analysis.llm_urgency_score
+    description: "Need urgency from LLM (1-10)"
+
+  - name: sentiment
+    source: llm_analysis.sentiment
+    description: "Emotional state: frustrated/curious/excited"
+
+  - name: pain_points
+    source: llm_analysis.pain_points
+    description: "Specific problems they're facing"
+
+  - name: why_good_lead
+    source: llm_analysis.assessment
+    description: "LLM explanation of lead quality"
+
+  - name: recommended_approach
+    source: llm_analysis.approach
+    description: "How to reach out to them"
+
+  - name: followers
+    source: xpoz.followersCount
+    description: "Follower count"
+
+  - name: relevant_posts
+    source: xpoz.relevantTweetsCount
+    description: "Times they posted about topic"
+
+  - name: engagement_rate
+    source: calculated
+    description: "Average engagement per relevant post"
+
+  - name: bio
+    source: xpoz.description
+    description: "Profile bio"
+
+  - name: location
+    source: xpoz.location
+    description: "User location"
+
+  - name: last_relevant_post
+    source: xpoz.latest_post_date
+    description: "When they last posted about topic"
+
+  - name: found_via
+    source: metadata.strategy
+    description: "Which search strategy found them"
+
+# Sorting
+sort_by: lead_score
+sort_order: descending
+
+# Limits
+max_rows: 50

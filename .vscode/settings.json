@@ -1,0 +1,31 @@
+{
+  // Font settings for visibility during demo
+  "editor.fontSize": 16,
+  "terminal.integrated.fontSize": 14,
+  "chat.editor.fontSize": 15,
+
+  // Better contrast for demos
+  "workbench.colorTheme": "Default Dark Modern",
+
+  // Cleaner interface
+  "workbench.activityBar.location": "default",
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": true,
+
+  // File explorer
+  "explorer.compactFolders": false,
+  "explorer.sortOrder": "type",
+
+  // Hide distractions
+  "workbench.statusBar.visible": true,
+  "editor.lineNumbers": "on",
+  "editor.renderWhitespace": "none",
+
+  // Better code visibility
+  "editor.formatOnSave": true,
+  "editor.wordWrap": "on",
+
+  // Claude Code specific
+  "claude.chat.fontSize": 18,
+  "claude.chat.lineHeight": 1.5
+}
